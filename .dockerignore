@@ -1,0 +1,12 @@
+.git
+.venv
+venv
+__pycache__
+*.pyc
+cv_project
+self_annotations
+number plate recognizing
+Document.docx
+*.ipynb
+*.md
+!README.md

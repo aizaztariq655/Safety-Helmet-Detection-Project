@@ -1,0 +1,7 @@
+path: .
+train: images/train
+val: images/valid
+test: images/test
+
+nc: 2
+names: ['not_wear', 'wear']

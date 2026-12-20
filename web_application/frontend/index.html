@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HelmetGuard — Safety Helmet Detection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <div class="bg-glow glow-a"></div>
+  <div class="bg-glow glow-b"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">HG</span>
+      <div>
+        <p class="eyebrow">Construction site vision</p>
+        <h1>HelmetGuard</h1>
+      </div>
+    </div>
+    <div class="top-meta">
+      <span class="pill" id="model-status">Checking model…</span>
+      <span class="pill muted">YOLOv8 · wear / not_wear</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>See who is protected — and who is not.</h2>
+      <p>
+        Drop an image or a site video. OpenCV samples video frames, the detector draws
+        boxes and labels with confidence, and an EigenCAM heatmap shows where the model is looking.
+      </p>
+    </section>
+
+    <section class="workspace">
+      <aside class="panel controls">
+        <div class="segmented" role="tablist">
+          <button class="seg active" data-mode="image" type="button">Image</button>
+          <button class="seg" data-mode="video" type="button">Video</button>
+        </div>
+
+        <label class="dropzone" id="dropzone">
+          <input id="file-input" type="file" hidden />
+          <div class="drop-icon" aria-hidden="true">↑</div>
+          <strong id="drop-title">Drop an image here</strong>
+          <span id="drop-hint">JPG, PNG, BMP, WEBP · or click to browse</span>
+          <span class="file-name" id="file-name"></span>
+        </label>
+
+        <label class="slider-row">
+          <span>Confidence threshold</span>
+          <b id="conf-label">0.35</b>
+          <input id="conf" type="range" min="0.10" max="0.90" step="0.05" value="0.35" />
+        </label>
+
+        <label class="slider-row video-only hidden">
+          <span>Frames to extract</span>
+          <b id="frames-label">12</b>
+          <input id="max-frames" type="range" min="4" max="20" step="1" value="12" />
+        </label>
+
+        <button class="run" id="run-btn" type="button" disabled>Run detection</button>
+        <p class="hint" id="setup-hint"></p>
+      </aside>
+
+      <section class="panel results" id="results">
+        <div class="empty" id="empty-state">
+          <p>Results appear here — boxes, labels, confidence, and CAM overlay.</p>
+        </div>
+
+        <div class="hidden" id="result-body">
+          <div class="stats" id="stats"></div>
+
+          <div class="view-toggle" id="view-toggle">
+            <button type="button" class="seg active" data-view="boxes">Boxes + labels</button>
+            <button type="button" class="seg" data-view="cam">Grad-CAM heatmap</button>
+          </div>
+
+          <div class="frame-nav video-only hidden" id="frame-nav">
+            <button type="button" id="prev-frame">‹</button>
+            <span id="frame-caption">Frame 1</span>
+            <button type="button" id="next-frame">›</button>
+          </div>
+
+          <div class="preview">
+            <img id="preview-image" alt="Detection result" />
+          </div>
+
+          <div class="detections">
+            <h3>Predictions</h3>
+            <ul id="det-list"></ul>
+          </div>
+        </div>
+
+        <div class="hidden loader" id="loader">
+          <div class="spinner"></div>
+          <p id="loader-text">Running inference…</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    Place trained weights at <code>web_application/models/best.pt</code> before deploying.
+  </footer>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>
