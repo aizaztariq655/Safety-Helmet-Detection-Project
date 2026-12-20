@@ -48,7 +48,10 @@ def _read_image(data: bytes) -> np.ndarray:
     array = np.frombuffer(data, dtype=np.uint8)
     image = cv2.imdecode(array, cv2.IMREAD_COLOR)
     if image is None:
-        raise HTTPException(status_code=400, detail="Could not decode image. Use JPG, PNG, BMP, or WEBP.")
+        raise HTTPException(
+            status_code=400,
+            detail="Could not decode image. Use JPG, PNG, BMP, or WEBP.",
+        )
     return image
 
 
@@ -85,7 +88,9 @@ async def predict_image(
     _require_model()
     suffix = _suffix(file.filename)
     if suffix not in IMAGE_TYPES:
-        raise HTTPException(status_code=400, detail="Upload an image: JPG, PNG, BMP, or WEBP.")
+        raise HTTPException(
+            status_code=400, detail="Upload an image: JPG, PNG, BMP, or WEBP."
+        )
     conf = float(np.clip(conf, 0.05, 0.95))
     data = await file.read()
     image = _read_image(data)
@@ -104,7 +109,9 @@ async def predict_video(
     _require_model()
     suffix = _suffix(file.filename)
     if suffix not in VIDEO_TYPES:
-        raise HTTPException(status_code=400, detail="Upload a video: MP4, AVI, MOV, MKV, or WEBM.")
+        raise HTTPException(
+            status_code=400, detail="Upload a video: MP4, AVI, MOV, MKV, or WEBM."
+        )
     conf = float(np.clip(conf, 0.05, 0.95))
     max_frames = int(np.clip(max_frames, 1, 24))
     data = await file.read()
@@ -157,4 +164,6 @@ if __name__ == "__main__":
     import uvicorn
 
     port = int(os.environ.get("PORT", 7860))
-    uvicorn.run("app:app", host="0.0.0.0", port=port, reload=False, app_dir=str(_APP_DIR))
+    uvicorn.run(
+        "app:app", host="0.0.0.0", port=port, reload=False, app_dir=str(_APP_DIR)
+    )

@@ -37,7 +37,9 @@ def resolve_model_path() -> Path | None:
 
 
 def encode_jpeg(image_bgr: np.ndarray, quality: int = 88) -> str:
-    ok, buffer = cv2.imencode(".jpg", image_bgr, [int(cv2.IMWRITE_JPEG_QUALITY), quality])
+    ok, buffer = cv2.imencode(
+        ".jpg", image_bgr, [int(cv2.IMWRITE_JPEG_QUALITY), quality]
+    )
     if not ok:
         raise RuntimeError("Failed to encode image.")
     return "data:image/jpeg;base64," + base64.b64encode(buffer).decode("ascii")
@@ -120,7 +122,12 @@ class HelmetDetector:
                 xyxy = box.xyxy[0].tolist()
                 cls_id = int(box.cls[0])
                 score = float(box.conf[0])
-                label = str(names.get(cls_id, CLASS_NAMES[cls_id] if cls_id < len(CLASS_NAMES) else cls_id))
+                label = str(
+                    names.get(
+                        cls_id,
+                        CLASS_NAMES[cls_id] if cls_id < len(CLASS_NAMES) else cls_id,
+                    )
+                )
                 detections.append(
                     {
                         "label": label,

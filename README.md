@@ -82,7 +82,7 @@ Base URL: `http://127.0.0.1:7860`
 | `POST` | `/api/predict/image` | `file`, optional `conf` (default `0.35`) |
 | `POST` | `/api/predict/video` | `file`, optional `conf`, `max_frames` |
 
-Images: jpg, jpeg, png, bmp, webp.  
+Images: jpg, jpeg, png, bmp, webp.
 Video: mp4, avi, mov, mkv, webm, m4v. OpenCV samples frames. Responses include boxes, labels, confidence, and an EigenCAM heatmap.
 
 ```bash

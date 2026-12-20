@@ -23,7 +23,9 @@ def extract_frames(
 
     if reported_total > 1:
         count = min(max(1, max_frames), reported_total)
-        indices = np.unique(np.linspace(0, reported_total - 1, num=count, dtype=int)).tolist()
+        indices = np.unique(
+            np.linspace(0, reported_total - 1, num=count, dtype=int)
+        ).tolist()
         frames = []
         for idx in indices:
             cap.set(cv2.CAP_PROP_POS_FRAMES, int(idx))
@@ -56,7 +58,9 @@ def extract_frames(
         raise ValueError("No frames could be decoded from this video.")
 
     count = min(max(1, max_frames), len(collected))
-    indices = np.unique(np.linspace(0, len(collected) - 1, num=count, dtype=int)).tolist()
+    indices = np.unique(
+        np.linspace(0, len(collected) - 1, num=count, dtype=int)
+    ).tolist()
     return [
         {
             "image": collected[idx],

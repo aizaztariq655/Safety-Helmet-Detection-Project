@@ -29,7 +29,9 @@ def eigen_cam(activations: torch.Tensor) -> np.ndarray:
     if activations.ndim == 4:
         activations = activations[0]
     if activations.ndim != 3:
-        raise ValueError(f"Expected CHW activations, got shape {tuple(activations.shape)}")
+        raise ValueError(
+            f"Expected CHW activations, got shape {tuple(activations.shape)}"
+        )
 
     channels, height, width = activations.shape
     flat = activations.reshape(channels, height * width).float().cpu().numpy()
@@ -45,7 +47,9 @@ def eigen_cam(activations: torch.Tensor) -> np.ndarray:
     return cam.astype(np.float32)
 
 
-def overlay_heatmap(image_bgr: np.ndarray, cam: np.ndarray, alpha: float = 0.45) -> np.ndarray:
+def overlay_heatmap(
+    image_bgr: np.ndarray, cam: np.ndarray, alpha: float = 0.45
+) -> np.ndarray:
     heatmap = cv2.resize(cam, (image_bgr.shape[1], image_bgr.shape[0]))
     heatmap_u8 = np.uint8(np.clip(heatmap * 255.0, 0, 255))
     colored = cv2.applyColorMap(heatmap_u8, cv2.COLORMAP_JET)
