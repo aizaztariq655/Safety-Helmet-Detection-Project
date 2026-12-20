@@ -7,10 +7,6 @@ import sys
 import tempfile
 from pathlib import Path
 
-_APP_DIR = Path(__file__).resolve().parent
-if str(_APP_DIR) not in sys.path:
-    sys.path.insert(0, str(_APP_DIR))
-
 import cv2
 import numpy as np
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
@@ -18,8 +14,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from backend.detector import detector
-from backend.video import extract_frames
+_APP_DIR = Path(__file__).resolve().parent
+if str(_APP_DIR) not in sys.path:
+    sys.path.insert(0, str(_APP_DIR))
+
+from backend.detector import detector  # noqa: E402
+from backend.video import extract_frames  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent
 FRONTEND = ROOT / "frontend"
